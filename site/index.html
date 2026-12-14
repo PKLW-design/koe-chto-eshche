@@ -142,7 +142,10 @@ const addScript = src => new Promise((ok, no) => { const s = document.createElem
 function model() {
   if (!modelP) modelP = (async () => {
     try {
-      for (const f of ['nsfw/model.min.js', 'nsfw/group1-shard1of1.min.js', 'nsfw/nsfwjs.min.js']) await addScript(f);
+      // сначала с бесплатного CDN jsDelivr (не тратит трафик хостинга), если не вышло — копия на этом сайте
+      const files = ['models/mobilenet_v2/model.min.js', 'models/mobilenet_v2/group1-shard1of1.min.js', 'browser/nsfwjs.min.js'];
+      try { for (const f of files) await addScript('https://cdn.jsdelivr.net/npm/nsfwjs@4.4.0/dist/' + f); }
+      catch (e) { for (const f of ['nsfw/model.min.js', 'nsfw/group1-shard1of1.min.js', 'nsfw/nsfwjs.min.js']) await addScript(f); }
       return await window.nsfwjs.load('MobileNetV2');
     } catch (e) { return null; }
   })();
@@ -281,12 +284,14 @@ async function wdc(countries) {
   }).filter(Boolean);
 }
 // Галереи: работы с сайтов галерей собирает раз в сутки сборщик на GitHub (папка scraper), лента читает готовые файлы feed/N.json
+// файлы ленты берём прямо из хранилища на GitHub: ежедневное обновление не требует новой публикации сайта
+const FEED = location.hostname.endsWith('github.io') ? 'feed/' : 'https://raw.githubusercontent.com/PKLW-design/koe-chto-eshche/main/site/feed/';
 let gIdx = null; const gUsed = new Set();
 async function galleries() {
-  if (!gIdx) gIdx = await getJSON('feed/index.json?d=' + new Date().toISOString().slice(0, 10));
+  if (!gIdx) gIdx = await getJSON(FEED + 'index.json?d=' + new Date().toISOString().slice(0, 13));
   const free = [...Array(gIdx.n || 0).keys()].filter(i => !gUsed.has(i)); if (!free.length) { gUsed.clear(); return []; }
   const i = free[rnd(free.length)]; gUsed.add(i);
-  return getJSON(`feed/${i}.json?d=${(gIdx.updated || '').slice(0, 10)}`);
+  return getJSON(`${FEED}${i}.json?d=${(gIdx.updated || '').slice(0, 16)}`);
 }
 // c: 1 = современное (с 1960 года), 0 = классика. Год работы важнее: по нему каждая работа сама попадает в нужный поток
 // n — сколько работ источник может дать за раз: галереи — основа ленты

@@ -1,8 +1,6 @@
 [build]
   publish = "site"
   command = ""
-
-[[headers]]
-  for = "/feed/*"
-  [headers.values]
-    Cache-Control = "public, max-age=3600"
+  # Публикация на Netlify тратит кредиты, поэтому сайт пересобирается только когда меняется сама страница.
+  # Ежедневные коммиты сборщика (site/feed, scraper) публикацию не запускают: лента читает их прямо с GitHub.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site/index.html site/nsfw netlify.toml"
