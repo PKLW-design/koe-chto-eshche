@@ -13,9 +13,10 @@ on:
         description: 'Сколько художников открыть в каждой галерее'
         required: false
         default: '8'
-  push:
-    branches: [main]
-    paths: ['scraper/scrape.mjs', 'scraper/galleries.json', '.github/workflows/scrape.yml']
+      debug:
+        description: 'Подробный журнал (1 — да)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -43,6 +44,7 @@ jobs:
         env:
           ONLY: ${{ github.event.inputs.only }}
           PER_RUN: ${{ github.event.inputs.per_run || '8' }}
+          DEBUG: ${{ github.event.inputs.debug }}
         run: node scrape.mjs
       - name: Сохранить
         run: |
