@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<title>Кое-что ещё</title>
+<meta name="description" content="Искусство со всего мира.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://somethingelse-project.netlify.app/">
+<meta property="og:site_name" content="Кое-что ещё">
+<meta property="og:title" content="Кое-что ещё">
+<meta property="og:description" content="Искусство со всего мира.">
+<meta property="og:image" content="https://somethingelse-project.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='6' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, quiet: a personal feed for training the eye
+   IDEA the masthead of a social feed or a newspaper: a slim white bar with the name, then the works
+   PICTURE the works themselves, edge to edge on a phone, one after another
+   COLOUR white, black ink, greys for secondary text; no other colour
+   TYPE Manrope (close to Gilroy) everywhere, contrast by weight
+   LAYOUT sticky 56px masthead with the name centred; one 680px column of works */
+:root{color-scheme:light;--ink:#111;--mute:#8a8a8a;--line:#ececec;--g:max(16px,env(safe-area-inset-left,0px))}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#fff}
+body{color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:#fff}
+.top .in{max-width:680px;height:56px;margin:0 auto;padding:0 var(--g);display:flex;align-items:center;justify-content:center}
+.logo{font:800 22px/1 Manrope,system-ui,sans-serif;letter-spacing:-.04em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.wrap{max-width:680px;margin:0 auto;padding:22px var(--g) calc(60px + env(safe-area-inset-bottom,0px))}
+.card{padding-bottom:44px;transition:opacity .25s}
+.card.gone{opacity:0}
+.pic{margin:0 calc(-1*var(--g));background:#f4f4f2}
+.pic img{display:block;width:100%;height:auto;min-height:220px;object-fit:contain}
+.pic img.ok{min-height:0}
+.lab{padding-top:12px}
+.tg{all:unset;box-sizing:border-box;display:flex;align-items:baseline;width:100%;padding:5px 0;cursor:pointer;overflow-wrap:anywhere}
+.tg:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tg:hover>span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.who{font:700 16px/1.3 Manrope,system-ui,sans-serif;letter-spacing:-.01em}
+.ttl{font:500 15px/1.45 Manrope,system-ui,sans-serif}
+.ttl em{font-style:normal}
+.ttl span span{color:var(--mute);font-weight:400}
+.cv{flex:none;align-self:center;margin-left:6px;color:var(--mute);transition:transform .2s}
+.tg[aria-expanded=true] .cv{transform:rotate(180deg)}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:4px}
+.src{display:inline-block;font:500 13px/1.4 Manrope,system-ui,sans-serif;color:var(--mute);text-decoration:underline;text-decoration-color:#d6d6d6;text-underline-offset:3px;overflow-wrap:anywhere}
+a.src:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.hide{all:unset;flex:none;cursor:pointer;font:500 13px/1.4 Manrope,system-ui,sans-serif;color:var(--mute);padding:4px 0}
+.hide:hover{color:var(--ink)}
+.hide:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pn{margin:6px 0 10px;padding:2px 0 0 14px;border-left:1px solid var(--ink);font:400 15px/1.65 Manrope,system-ui,sans-serif;color:#2a2a2a;animation:in .2s}
+.pn[hidden]{display:none}
+.pn .sub{font:600 13px/1.45 Manrope,system-ui,sans-serif;color:var(--mute);margin-bottom:6px}
+.pn .tx{margin-bottom:4px;white-space:pre-line}
+.pn .nt{font:500 12px/1.4 Manrope,system-ui,sans-serif;color:var(--mute)}
+.pn .ld{color:var(--mute)}
+.act{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;pointer-events:none}
+.act button{pointer-events:auto;font:600 13px Manrope,system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:999px;padding:8px 15px;min-height:36px;cursor:pointer}
+.act button[data-a=close]{background:var(--ink);color:#fff}
+.act button:disabled{opacity:.5}
+#more{display:block;margin:0 auto;font:600 14px Manrope,system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:999px;padding:12px 24px;min-height:44px;cursor:pointer}
+.skel{aspect-ratio:4/3;margin:0 calc(-1*var(--g)) 44px;background:linear-gradient(90deg,#f2f2f0,#fafafa,#f2f2f0);background-size:200% 100%;animation:sh 1.4s linear infinite}
+.msg{color:var(--mute);padding:40px 0}
+@keyframes sh{to{background-position:-200% 0}}
+@keyframes in{from{opacity:0}}
+@media(min-width:712px){.pic,.skel{margin-left:0;margin-right:0}.wrap{padding-top:32px}.logo{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.skel,.pn{animation:none}.cv,.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="logo" href="#" id="logo">Кое-что ещё</a></div></header>
+<main class="wrap">
+  <div id="feed"><div class="skel"></div><div class="skel"></div></div>
+  <button id="more" type="button" hidden>Показать ещё</button>
+</main>
+<script>
+{
+const PAGE = 10, KEY = 'koe-chto-esche-v7', SEEN = 'kce-seen', HID = 'kce-hidden', MINW = 500;
+const feed = document.getElementById('feed'), more = document.getElementById('more');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rnd = n => Math.random() * n | 0;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safe = u => /^https?:\/\//i.test(u || '') ? u : '';
+const cyr = s => /[а-яё]/i.test(s || '');
+const cut = (s, n) => s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s;
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+// HTML из чужих источников превращаем в текст через DOMParser: он не запускает скрипты и не грузит картинки
+const text = h => h ? (new DOMParser().parseFromString(String(h), 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim() : '';
+const UNK = /^(unknown|unidentified|anonymous|неизвестен|автор неизвестен)/i;
+const CP = { 8364: 128, 8218: 130, 402: 131, 8222: 132, 8230: 133, 8224: 134, 8225: 135, 710: 136, 8240: 137, 352: 138, 8249: 139, 338: 140, 381: 142, 8216: 145, 8217: 146, 8220: 147, 8221: 148, 8226: 149, 8211: 150, 8212: 151, 732: 152, 8482: 153, 353: 154, 8250: 155, 339: 156, 382: 158, 376: 159 };
+const fixEnc = s => { // «Ã‰douard» → «Édouard»: текст в UTF-8, который где-то прочитали не в той кодировке
+  s = String(s || ''); if (!/[ÃÂÐÑ]/.test(s)) return s;
+  const bytes = []; for (const ch of s) { const c = ch.codePointAt(0); if (CP[c] !== undefined) bytes.push(CP[c]); else if (c < 256) bytes.push(c); else return s; }
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(bytes)); } catch (e) { return s; }
+};
+const artist = n => {
+  n = fixEnc(String(n || '').split(/[|;\n]/)[0].replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim());
+  if (UNK.test(n) || n.length < 2 || n.length > 70 || /https?:|www\.|[_#@{}<>=\\]|^Q\d+$/.test(n)) return '';
+  if (!/[A-Za-zÀ-ÿĀ-žА-Яа-яЁё]{2}/.test(n) || (n.match(/\d/g) || []).length > 3) return ''; // только номера или нечитаемые символы
+  return n;
+};
+const getJSON = async (u, ms = 15000) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(u, { signal: c.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(t); } };
+const all = ps => Promise.all(ps.map(p => p.catch(() => []))).then(r => r.flat());
+
+/* ---------- фильтр сомнительного содержания ----------
+   1) слова в названии, описании и тегах работы; 2) авторы, известные снимками обнажённых детей;
+   3) нейросеть NSFWJS прямо в браузере смотрит на саму картинку до того, как она появится в ленте;
+   4) кнопка «Скрыть» под каждой работой — убирает её навсегда на этом устройстве. */
+const CHILD = /\b(child|children|childhood|kids?|girls?|boys?|bab(y|ies)|infants?|toddlers?|teens?|teenage\w*|adolescen\w*|youth|juvenile|pubert\w*|schoolgirls?|schoolboys?|lolita|daughters?|sons?|niece|nephew|minors?|kinder|mädchen|knabe\w*|enfants?|fillettes?|filles?|garçons?|niñ[oa]s?|bambin\w*|ragazz\w*|fanciull\w*|dziewczyn\w*|chłop\w*|meisjes?|jongens?|kind)\b|дет[иья]|детск|ребён|ребен|девоч|мальч|подрост|школьн|младен|отроч/i;
+const NUDE = /\b(nud(e|es|ity|ism|ist)|naked\w*|undress\w*|bath(e|er|ers|ing)|erotic\w*|eroti[sz]\w*|sex|sexual\w*|sexy|sensual\w*|breasts?|topless|lingerie|nackt\w*|akt(e|studie)?|nus?|nues?|desnud\w*|nud[oaie]|nag(i|a|ie|ość)\w*|naakt\w*|naken|alasti\w*|baigneu\w*|bagnant\w*)\b|обнаж|нагот|наг(ая|ой|ие)|голая|голый|голые|\bню\b|эрот|купальщ|сексу/i;
+const ICON = /\b(icons?|ikon(e|en)?|icône|icona|iconostasis)\b|икон/i;
+const BAD_ART = /sally mann|jock sturges|david hamilton|irina ionesco|bill henson|graham ovenden|lewis carroll|charles lutwidge dodgson|wilhelm von gloeden|balthus|larry clark/i;
+const hidden = new Set(load(HID, []));
+const meta = it => [it.title, it.sub, it.text, it.tags].join(' ');
+function blocked(it) {
+  if (hidden.has(it.key)) return true;
+  if (BAD_ART.test(it.artist || '') || BAD_ART.test(meta(it))) return true;
+  const m = meta(it), child = CHILD.test(m), nude = NUDE.test(m);
+  if (child && nude) return true;          // дети + нагота в описании — никогда
+  if (it.photo && nude) return true;        // фотографии с наготой не показываем совсем
+  if (!it.c && ICON.test(m)) return true;   // старые иконы — не наш формат
+  if (/Pitti Immagine/i.test(it.gallery)) return true; // архив модной ярмарки, а не искусство
+  return false;
+}
+// нейросеть: грузится с этого же сайта (папка nsfw), около 6 МБ, браузер кэширует
+let modelP = null;
+const addScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+function model() {
+  if (!modelP) modelP = (async () => {
+    try {
+      for (const f of ['nsfw/model.min.js', 'nsfw/group1-shard1of1.min.js', 'nsfw/nsfwjs.min.js']) await addScript(f);
+      return await window.nsfwjs.load('MobileNetV2');
+    } catch (e) { return null; }
+  })();
+  return modelP;
+}
+const loadImg = (src, cors) => new Promise(res => {
+  const im = new Image(); if (cors) im.crossOrigin = 'anonymous';
+  const fin = ok => { clearTimeout(t); im.onload = im.onerror = null; res(ok ? im : null); };
+  const t = setTimeout(() => fin(false), 12000); im.onload = () => fin(true); im.onerror = () => fin(false); im.src = src;
+});
+const proxy = u => 'https://wsrv.nl/?w=320&url=' + encodeURIComponent(u); // копия для проверки, если сам источник не даёт её прочитать
+async function check(it) {
+  if (blocked(it)) return false;
+  let probe = await loadImg(it.img, true), pic = probe;      // для нейросети нужна картинка, которую браузер разрешает читать
+  if (!probe) { pic = await loadImg(it.img, false); if (!pic) return false; it.nc = 1; }
+  if (pic.naturalWidth < MINW) return false;                 // слишком мелкая — плохо видно
+  if (!probe) probe = await loadImg(proxy(it.img), true);
+  const m = probe ? await Promise.race([model(), sleep(25000).then(() => null)]) : null;
+  if (!m) return !it.photo;                                   // проверить не удалось: фотографию не показываем, живопись и прочее — да
+  let p; try { p = await m.classify(probe); } catch (e) { return !it.photo; }
+  const s = {}; p.forEach(x => s[x.className] = x.probability);
+  const porn = (s.Porn || 0) + (s.Hentai || 0), sexy = s.Sexy || 0;
+  if (porn > 0.2) return false;
+  if (it.photo && (sexy > 0.2 || porn > 0.08)) return false;
+  if (CHILD.test(meta(it)) && (sexy > 0.1 || porn > 0.05)) return false;
+  if (sexy > 0.85) return false;
+  return true;
+}
+
+/* ---------- география: чередуем части света ---------- */
+const RU = { Japan: 'Япония', Japanese: 'Япония', 'United States': 'США', American: 'США', France: 'Франция', French: 'Франция', Germany: 'Германия', German: 'Германия',
+  England: 'Великобритания', 'United Kingdom': 'Великобритания', British: 'Великобритания', English: 'Великобритания', Scottish: 'Великобритания', Italy: 'Италия', Italian: 'Италия', Spain: 'Испания', Spanish: 'Испания',
+  Mexico: 'Мексика', Mexican: 'Мексика', China: 'Китай', Chinese: 'Китай', Korea: 'Корея', 'South Korea': 'Южная Корея', Korean: 'Корея', India: 'Индия', Indian: 'Индия',
+  Brazil: 'Бразилия', Brazilian: 'Бразилия', Canada: 'Канада', Canadian: 'Канада', Netherlands: 'Нидерланды', Dutch: 'Нидерланды', Russia: 'Россия', Russian: 'Россия',
+  Haiti: 'Гаити', Haitian: 'Гаити', Nigeria: 'Нигерия', Nigerian: 'Нигерия', Austria: 'Австрия', Austrian: 'Австрия', Switzerland: 'Швейцария', Swiss: 'Швейцария',
+  Belgium: 'Бельгия', Belgian: 'Бельгия', Poland: 'Польша', Polish: 'Польша', Argentina: 'Аргентина', Argentine: 'Аргентина', Argentinian: 'Аргентина', Cuba: 'Куба', Cuban: 'Куба',
+  Sweden: 'Швеция', Swedish: 'Швеция', Denmark: 'Дания', Danish: 'Дания', Norway: 'Норвегия', Norwegian: 'Норвегия', Finland: 'Финляндия', Finnish: 'Финляндия',
+  Israel: 'Израиль', Israeli: 'Израиль', Iran: 'Иран', Iranian: 'Иран', Turkey: 'Турция', Turkish: 'Турция', Australia: 'Австралия', Australian: 'Австралия',
+  'South Africa': 'ЮАР', 'South African': 'ЮАР', Greece: 'Греция', Greek: 'Греция', Portugal: 'Португалия', Portuguese: 'Португалия', Ireland: 'Ирландия', Irish: 'Ирландия',
+  Hungary: 'Венгрия', Hungarian: 'Венгрия', 'Czech Republic': 'Чехия', Czech: 'Чехия', Estonia: 'Эстония', Latvia: 'Латвия', Lithuania: 'Литва', Slovenia: 'Словения', Croatia: 'Хорватия',
+  Colombia: 'Колумбия', Colombian: 'Колумбия', Chile: 'Чили', Chilean: 'Чили', Peru: 'Перу', Peruvian: 'Перу', Venezuela: 'Венесуэла', Venezuelan: 'Венесуэла', Ghana: 'Гана', Ghanaian: 'Гана',
+  Senegal: 'Сенегал', Senegalese: 'Сенегал', Kenya: 'Кения', Kenyan: 'Кения', Egypt: 'Египет', Egyptian: 'Египет', Lebanon: 'Ливан', Lebanese: 'Ливан', Taiwan: 'Тайвань', Taiwanese: 'Тайвань',
+  Indonesia: 'Индонезия', Indonesian: 'Индонезия', Philippines: 'Филиппины', Filipino: 'Филиппины', Thailand: 'Таиланд', Thai: 'Таиланд', Vietnam: 'Вьетнам', Vietnamese: 'Вьетнам',
+  Pakistan: 'Пакистан', Pakistani: 'Пакистан', Kazakhstan: 'Казахстан', Kazakh: 'Казахстан', Ukraine: 'Украина', Ukrainian: 'Украина', 'New Zealand': 'Новая Зеландия' };
+const ru = n => RU[String(n || '').trim()] || '';
+const PARTS = [
+  ['Латинская Америка', /Мекси|Бразил|Аргент|Колумб|Куба|Чили|Перу|Венесуэл|Гаити|Уругв|Парагв|Боливи|Эквадор|Гватемал|Пуэрто|Доминик|Mexic|Brazil|Argentin|Colomb|Cuba|Chile|Peru|Venezuel|Haiti|Urugu|Guatemal|Latin/i],
+  ['Африка', /Нигер|ЮАР|Южно-Африкан|Сенегал|Гана|Кени|Эфиоп|Конго|Мали|Камерун|Кот-д|Зимбаб|Уганд|Марокк|Алжир|Тунис|Египет|Судан|Ангол|Мозамб|Nigeria|South Africa|Senegal|Ghana|Kenya|Ethiop|Congo|Cameroon|Ivory|Zimbab|Ugand|Morocc|Alger|Tunis|Egypt|Africa/i],
+  ['Ближний Восток', /ОАЭ|Иран|Турц|Израил|Ливан|Ирак|Сири|Палест|Саудов|Эмират|Иордан|Iran|Turk|Israel|Leban|Iraq|Syria|Palestin|Saudi|Emirat|Jordan/i],
+  ['Азия', /Япон|Коре|Кита|Индия|Индий|Тайван|Индонез|Филиппин|Таиланд|Вьетнам|Сингапур|Казах|Узбек|Кыргыз|Киргиз|Монгол|Пакистан|Бангладеш|Шри-Ланк|Непал|Japan|Korea|China|Chinese|India|Taiwan|Indones|Philippin|Filipino|Thai|Vietnam|Singapor|Kazakh|Uzbek|Kyrgyz|Mongol|Pakistan|Bangla|Sri Lanka|Nepal/i],
+  ['Океания', /Австрал|Новая Зеланд|Australia|New Zealand|Aborig/i],
+  ['Северная Америка', /США|Соедин|Канад|United States|America|Canad/i],
+  ['Европа', /Франц|Герман|Итал|Испан|Великобр|Англ|Шотланд|Нидерл|Голланд|Бельг|Швец|Норв|Дани|Финл|Польш|Чех|Словак|Венгр|Росс|СССР|Украин|Белорус|Австри|Швейц|Греци|Португ|Ирланд|Эстон|Латви|Литв|Словен|Хорват|Серб|Румын|Болгар|Груз|Армен|Азербайдж|Исланд|Люксемб|Franc|German|Ital|Spain|Spanish|Brit|England|English|Scot|Netherl|Dutch|Belg|Swed|Norw|Denmark|Danish|Finl|Finnish|Poland|Polish|Czech|Slovak|Hungar|Russia|Soviet|Ukrain|Austria|Swiss|Switz|Greec|Greek|Portug|Irish|Ireland|Eston|Latvi|Lithuan|Sloven|Croat|Serbia|Roman|Bulgar|Georgia|Armen|Iceland|Europe/i]
+];
+const part = it => { for (const g of [it.place, it.geo, it.gallery]) { const p = g && PARTS.find(([, re]) => re.test(g)); if (p) return p[0]; } return 'Другое'; };
+const flip = n => { const p = String(n).split(/,\s*/); return p.length >= 2 && p.length <= 3 && !/\d/.test(p[1]) ? p[1] + ' ' + p[0] : n; }; // «Munch, Edvard» → «Edvard Munch»
+
+/* ---------- источники: только сами работы из коллекций музеев и галерей разных стран ---------- */
+const EU_KEY = 'api2demo'; // демо-ключ Europeana; свой бесплатный ключ: pro.europeana.eu
+// слова для поиска: каждый раз берём другие, чтобы лента не крутилась вокруг одних и тех же работ
+const NOW_Q = ['painting', 'abstract', 'portrait', 'landscape', 'figure', 'still life', 'sculpture', 'drawing', 'collage', 'installation', 'video', 'photograph', 'print', 'ceramic',
+  'textile', 'assemblage', 'mixed media', 'color', 'black', 'light', 'city', 'mask', 'animal', 'flowers', 'water', 'house', 'text', 'geometric', 'pattern', 'oil on canvas', 'acrylic',
+  'ink', 'watercolor', 'neon', 'wood', 'metal', 'glass', 'paper', 'night', 'street', 'interior', 'garden', 'sea', 'window', 'red', 'blue', 'yellow', 'green', 'grid', 'map', 'mirror'];
+const OLD_Q = ['painting', 'modern', 'expressionism', 'still life', 'landscape', 'portrait', 'abstraction', 'cubism', 'surrealism', 'city', 'interior', 'sea', 'garden', 'night'];
+
+// Чикагский институт искусств: изображения 843 px разрешены и для современных работ
+const AIC_F = ['id', 'title', 'artist_title', 'date_display', 'date_start', 'date_end', 'image_id', 'artwork_type_title', 'place_of_origin', 'description', 'short_description', 'medium_display', 'dimensions', 'credit_line', 'subject_titles', 'term_titles', 'classification_titles'];
+const NOT_ART = /Book|Architectural|Furniture|Archive|Ephemera|Periodical|Coin|Arms|Map/i; // всё остальное — искусство любого вида
+const aicItem = a => ({
+  key: 'aic' + a.id, img: `https://www.artic.edu/iiif/2/${a.image_id}/full/843,/0/default.jpg`, artist: artist(a.artist_title), title: a.title, date: a.date_display,
+  place: ru(a.place_of_origin), geo: a.place_of_origin || '', gallery: 'Art Institute of Chicago', url: `https://www.artic.edu/artworks/${a.id}`,
+  photo: /Photograph/i.test(a.artwork_type_title || ''), tags: [a.artwork_type_title, ...(a.subject_titles || []), ...(a.term_titles || []), ...(a.classification_titles || [])].join(' '),
+  sub: [a.medium_display, a.dimensions].filter(Boolean).join(', '), text: cut(text(a.short_description || a.description) || a.credit_line || '', 900) });
+const aicGet = p => getJSON('https://api.artic.edu/api/v1/artworks/search?params=' + encodeURIComponent(JSON.stringify(p))).then(j => j.data || []);
+async function aic(q, from, to, onlyPaint) {
+  const p = { q, fields: AIC_F, limit: 50, page: 1 + rnd(20), query: { bool: { filter: [{ range: { date_start: { gte: from, lte: to } } }, { exists: { field: 'image_id' } }] } } };
+  let d = await aicGet(p).catch(() => null);
+  if (!d || !d.length) { p.page = 1 + rnd(3); d = await aicGet(p).catch(() => []); }
+  return d.filter(a => a.image_id && (a.date_start || 0) >= from && !NOT_ART.test(a.artwork_type_title || '') && (!onlyPaint || /Painting/i.test(a.artwork_type_title || ''))).map(aicItem);
+}
+// Метрополитен: поиск теперь только через /v1.1 (старый /v1/search отключён 1 октября 2026)
+async function met(q, opt) {
+  const base = 'https://collectionapi.metmuseum.org/public/collection/';
+  const u = off => `${base}v1.1/search?hasImages=true&q=${encodeURIComponent(q)}&${opt}&limit=100&offset=${off}`;
+  let s = await getJSON(u(rnd(4) * 100)).catch(() => null);
+  if (!s || !(s.objectIDs || []).length) s = await getJSON(u(0));
+  const o = await Promise.all(shuffle(s.objectIDs || []).slice(0, 24).map(id => getJSON(`${base}v1/objects/${id}`).catch(() => null)));
+  return o.filter(x => x && x.primaryImageSmall).map(x => ({
+    key: 'met' + x.objectID, img: x.primaryImageSmall, artist: artist(x.artistDisplayName), title: x.title, date: x.objectDate,
+    place: ru(x.artistNationality), geo: x.artistNationality || x.culture || x.country || '', gallery: 'The Metropolitan Museum of Art', url: safe(x.objectURL),
+    photo: /Photograph/i.test((x.classification || '') + (x.department || '')), tags: [x.classification, x.department, ...(x.tags || []).map(t => t.term)].join(' '),
+    sub: cut([x.medium, x.dimensions].filter(Boolean).join(', '), 160), text: x.creditLine || '' }));
+}
+// Кливленд: открытые изображения только у работ в общественном достоянии, поэтому отсюда — классика
+async function cma(params) {
+  const u = sk => `https://openaccess-api.clevelandart.org/api/artworks/?has_image=1&limit=60&skip=${sk}&${params}`;
+  let j = await getJSON(u(rnd(400))); if (!(j.data || []).length) j = await getJSON(u(rnd(40)));
+  return (j.data || []).filter(a => a.images && a.images.web).map(a => {
+    const c = ((a.creators || [])[0] || {}).description || '', nat = (c.match(/\(([A-Za-z ]+?),/) || [])[1] || '';
+    return { key: 'cma' + a.id, img: a.images.web.url, artist: artist(c), title: a.title, date: a.creation_date, place: ru(nat), geo: nat || (a.culture || [])[0] || '',
+      gallery: 'Cleveland Museum of Art', url: safe(a.url), photo: /Photograph/i.test(a.type || ''), tags: [a.type, a.department, ...(a.culture || [])].join(' '),
+      sub: cut([a.technique, a.measurements].filter(Boolean).join(', '), 160), text: cut(text(a.description || a.fun_fact) || a.creditline || '', 900) };
+  });
+}
+// Europeana: сотни музеев и галерей Европы, у каждой работы указано, чья это коллекция
+async function eu(q, from, to) {
+  const u = st => `https://api.europeana.eu/record/v2/search.json?wskey=${EU_KEY}&query=${encodeURIComponent(q)}&qf=TYPE:IMAGE&qf=${encodeURIComponent(`YEAR:[${from} TO ${to}]`)}&media=true&thumbnail=true&rows=60&start=${st}&profile=standard`;
+  let j = await getJSON(u(1 + rnd(600)));
+  if (!j.items || !j.items.length) j = await getJSON(u(1));
+  return (j.items || []).map(x => {
+    const cr = artist(flip((x.dcCreator || []).find(c => !/^https?:/.test(c)) || '')); if (!cr) return null;
+    const big = (x.edmIsShownBy || [])[0] || ''; if (!/\.(jpe?g|png)(\?|$)/i.test(big)) return null; // только большие картинки, без мелких превью
+    const all = [(x.title || [])[0], (x.dcDescription || [])[0], ...(x.dcSubject || []), ...(x.dcType || [])].join(' ');
+    return { key: 'eu' + x.id, img: safe(big), artist: cr, title: (x.title || [])[0] || '', date: (x.year || [])[0] || '', place: '', geo: (x.country || [])[0] || '',
+      gallery: (x.dataProvider || [])[0] || 'Europeana', url: safe((x.edmIsShownAt || [])[0]) || 'https://www.europeana.eu/item' + x.id,
+      photo: /photo|foto|valokuv|fotograf/i.test(all), tags: [...(x.dcSubject || []), ...(x.dcType || [])].join(' '), sub: '', text: cut(text((x.dcDescription || [])[0]), 700) };
+  }).filter(x => x && x.img);
+}
+// Викиданные: картины художников из разных стран, только те, что хранятся в музеях и галереях
+// по одной стране на запрос: запрос сразу по многим странам Викиданные не успевают выполнить
+async function wd1(ct) {
+  const q = `PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?wLabel ?wDescription ?img ?cLabel ?inc ?collLabel ?ctLabel WHERE {
+    BIND(wd:${ct} AS ?ct) ?c wdt:P27 ?ct. ?w wdt:P170 ?c; wdt:P31 wd:Q3305213; wdt:P18 ?img; wdt:P195 ?coll; wdt:P571 ?inc.
+    FILTER(?inc >= "1930-01-01T00:00:00Z"^^xsd:dateTime)
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "ru,en". } } LIMIT 200`;
+  return getJSON('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q), 25000).then(r => r.results.bindings);
+}
+async function wdc(countries) {
+  const b = (await Promise.all(pick(countries, 3).map(c => wd1(c).catch(() => [])))).flat();
+  const v = k => (k && k.value) || '';
+  return shuffle(b).map(x => {
+    const name = v(x.img).split('/Special:FilePath/')[1], w = v(x.wLabel), c = v(x.cLabel), coll = v(x.collLabel);
+    if (!name || !coll || /^https?:/.test(coll) || coll === c || /^Q\d+$/.test(w) || /^Q\d+$/.test(c) || /^Q\d+$/.test(coll) || !c) return null;
+    return { key: 'wd' + name, img: `https://commons.wikimedia.org/wiki/Special:FilePath/${name}?width=1000`, artist: artist(c), title: w, date: v(x.inc).slice(0, 4),
+      place: v(x.ctLabel), geo: v(x.ctLabel), gallery: coll, url: `https://commons.wikimedia.org/wiki/File:${name}`, photo: false, tags: '', sub: '', text: v(x.wDescription) };
+  }).filter(Boolean);
+}
+// Галереи: работы с сайтов галерей собирает раз в сутки сборщик на GitHub (папка scraper), лента читает готовые файлы feed/N.json
+let gIdx = null; const gUsed = new Set();
+async function galleries() {
+  if (!gIdx) gIdx = await getJSON('feed/index.json?d=' + new Date().toISOString().slice(0, 10));
+  const free = [...Array(gIdx.n || 0).keys()].filter(i => !gUsed.has(i)); if (!free.length) { gUsed.clear(); return []; }
+  const i = free[rnd(free.length)]; gUsed.add(i);
+  return getJSON(`feed/${i}.json?d=${(gIdx.updated || '').slice(0, 10)}`);
+}
+// c: 1 = современное (с 1960 года), 0 = классика. Год работы важнее: по нему каждая работа сама попадает в нужный поток
+// n — сколько работ источник может дать за раз: галереи — основа ленты
+const SRC = [
+  { c: 1, n: 250, f: galleries },
+  { c: 1, n: 250, f: galleries },
+  { c: 1, f: () => all(pick(NOW_Q, 4).map(q => aic(q, 1960, 2026))) },
+  { c: 1, f: () => all(pick(NOW_Q, 4).map(q => aic(q, 1960, 2026))) },
+  // у Метрополитена изображения есть только у работ в общественном достоянии, поэтому он — в классике
+  { c: 1, f: () => all(pick(['painting OR maalaus OR målning OR maleri', 'Gemälde OR schilderij OR peinture', 'obraz OR festmény OR pittura OR pintura', 'sculpture OR skulptur OR rzeźba OR veistos', 'installation OR installaatio OR "video art" OR videokunst', 'photograph OR valokuva OR fotografi'], 3).map(q => eu(q, 1960, 2026))) },
+  { c: 1, f: () => wdc(['Q17', 'Q884', 'Q148', 'Q668', 'Q794', 'Q43', 'Q801', 'Q232', 'Q230', 'Q399', 'Q865', 'Q252', 'Q928', 'Q869', 'Q843', 'Q881']) },
+  { c: 1, f: () => wdc(['Q155', 'Q96', 'Q414', 'Q739', 'Q241', 'Q298', 'Q419', 'Q717', 'Q77', 'Q1033', 'Q258', 'Q1041', 'Q117', 'Q79', 'Q114', 'Q1008', 'Q408', 'Q664', 'Q16']) },
+  { c: 1, f: () => wdc(['Q212', 'Q36', 'Q213', 'Q28', 'Q159', 'Q15180', 'Q33', 'Q34', 'Q20', 'Q35', 'Q55', 'Q31', 'Q142', 'Q183', 'Q38', 'Q29', 'Q45', 'Q145', 'Q27', 'Q30', 'Q218', 'Q219', 'Q403', 'Q224']) },
+  { c: 0, f: () => all(pick(OLD_Q, 3).map(q => aic(q, 1860, 1959, 1))) },
+  { c: 0, f: () => all([cma('created_after=1860&created_before=1959&type=Painting'), cma('created_after=1900&created_before=1959&type=Photograph')]) },
+  { c: 0, f: () => all(['naive', 'self-taught', 'folk art'].map(q => aic(q, 1800, 1959, 1))) },
+  { c: 0, f: () => all(pick(OLD_Q, 2).map(q => met(q, 'departmentId=11&dateBegin=1860&dateEnd=1959'))) },
+  { c: 0, f: () => all(pick(['street', 'portrait', 'city', 'landscape', 'night'], 2).map(q => met(q, 'departmentId=19&dateBegin=1880&dateEnd=1959'))) }
+];
+const year = s => { const m = String(s || '').match(/(1[5-9]\d\d|20\d\d)/); return m ? +m[1] : 0; };
+
+/* ---------- лента ---------- */
+let groups = [], items = [], shown = 0, started = false;
+const seen = new Set(load(SEEN, [])), byCard = new WeakMap(), perArtist = {};
+let seenT; const remember = k => { seen.add(k); clearTimeout(seenT); seenT = setTimeout(() => store(SEEN, [...seen].slice(-6000)), 1500); };
+function noRepeat(out) { // если два подряд из одного музея или одной части света, меняем со следующей подходящей работой
+  const same = (a, b) => a && b && (a.gallery === b.gallery || part(a) === part(b));
+  for (let i = 1; i < out.length; i++) if (same(out[i], out[i - 1])) {
+    const j = out.findIndex((x, k) => k > i && !same(x, out[i - 1]) && !same(x, out[i + 1]));
+    if (j > 0) [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+function order(list) { // одна работа от художника; дальше по кругу: часть света → страна → работа
+  const one = new Set(); list = shuffle(list).filter(it => !it.artist || (!one.has(it.artist) && one.add(it.artist)));
+  const parts = new Map(); list.forEach(it => {
+    const p = part(it), k = it.place || it.geo || it.gallery;
+    if (!parts.has(p)) parts.set(p, new Map()); const cs = parts.get(p); if (!cs.has(k)) cs.set(k, []); cs.get(k).push(it);
+  });
+  let ps = [...parts.values()].map(cs => ({ cs: shuffle([...cs.values()]), i: 0 })); const out = [];
+  while (ps.length) {
+    for (const p of shuffle(ps)) { const c = p.cs[p.i++ % p.cs.length]; out.push(c.shift()); p.cs = p.cs.filter(x => x.length); }
+    ps = ps.filter(p => p.cs.length);
+  }
+  return noRepeat(out);
+}
+function rebuild() {
+  const dup = new Set(), pool = groups.flat().filter(it => !seen.has(it.key) && !dup.has(it.key) && dup.add(it.key) && !blocked(it) && (!it.artist || (perArtist[it.artist] || 0) < 2));
+  const now = order(pool.filter(it => it.c)), old = order(pool.filter(it => !it.c));
+  const out = []; let i = 0;
+  // строго: на четыре современные работы одна классика; если современных пока нет, классикой ленту не заливаем
+  while (now.length) { out.push(old.length && i % 5 === 4 ? old.shift() : now.shift()); i++; }
+  if (!shown && !out.length) out.push(...old.slice(0, 4));
+  const last = items[shown - 1];
+  items = items.slice(0, shown).concat(noRepeat(last ? [last, ...out] : out).slice(last ? 1 : 0));
+  if (started && !busy) { io.unobserve(more); io.observe(more); }
+}
+let t0; const rebuildSoon = () => { clearTimeout(t0); t0 = setTimeout(rebuild, 500); };
+const CARET = '<svg class="cv" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
+function card(it) {
+  const a = document.createElement('article'); a.className = 'card'; it.title = fixEnc(it.title);
+  const src = it.url ? `<a class="src" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.gallery)} ↗</a>` : `<span class="src">${esc(it.gallery)}</span>`;
+  a.innerHTML = `<div class="pic"><img alt="" decoding="async"></div><div class="lab">
+    ${it.artist ? `<button type="button" class="tg who" data-a="artist" aria-expanded="false"><span>${esc(it.artist)}</span>${CARET}</button><div class="pn" data-p="artist" hidden></div>` : ''}
+    <button type="button" class="tg ttl" data-a="work" aria-expanded="false"><span><em>${esc(it.title || 'Без названия')}</em>${[it.date, it.place].some(Boolean) ? ', <span>' + esc([it.date, it.place].filter(Boolean).join(' · ')) + '</span>' : ''}</span>${CARET}</button><div class="pn" data-p="work" hidden></div>
+    <div class="row">${src}<button type="button" class="hide" data-a="hide">Скрыть</button></div></div>`;
+  const im = a.querySelector('img'); im.alt = it.title || '';
+  im.onload = () => im.classList.add('ok');
+  im.onerror = () => a.remove();
+  if (!it.nc) im.crossOrigin = 'anonymous'; // так браузер берёт картинку из кэша, уже скачанную для проверки
+  im.src = it.img; byCard.set(a, it); return a;
+}
+function launch() {
+  return SRC.map(s => s.f().then(r => { groups.push(r.filter(x => x.img).slice(0, s.n || 60).map(x => (x.c = year(x.date) ? +(year(x.date) >= 1960) : s.c, x))); if (started) rebuildSoon(); }).catch(() => {}));
+}
+let rounds = 0, refilling = null, busy = false;
+function refill() { // работ осталось мало: снова спрашиваем все источники, каждый раз другие слова и другие страницы коллекций
+  if (refilling) return refilling; if (rounds >= 40) return Promise.resolve(); rounds++;
+  refilling = Promise.race([Promise.all(launch()), sleep(9000)]).then(() => { refilling = null; rebuild(); saveCache(); });
+  return refilling;
+}
+async function render() {
+  if (busy) return; busy = true; more.disabled = true; more.textContent = 'Загружаю…';
+  let added = 0, empty = 0;
+  while (added < PAGE && empty < 3) {
+    if (items.length - shown < 30) { rebuild(); if (items.length - shown < 30) await refill(); }
+    const batch = items.slice(shown, shown + 6).filter(it => !it.artist || (perArtist[it.artist] || 0) < 2);
+    if (shown >= items.length) { empty++; if (rounds >= 40) break; continue; }
+    shown += Math.min(6, items.length - shown);
+    const ok = await Promise.all(batch.map(check));
+    batch.forEach((it, i) => {
+      remember(it.key); if (!ok[i]) return;
+      if (it.artist) perArtist[it.artist] = (perArtist[it.artist] || 0) + 1;
+      feed.querySelectorAll('.skel,.msg').forEach(x => x.remove()); feed.appendChild(card(it)); added++;
+    });
+  }
+  busy = false; more.disabled = false; more.textContent = 'Показать ещё';
+  if (!added && rounds >= 40 && shown >= items.length) {
+    more.hidden = true; feed.querySelectorAll('.skel').forEach(x => x.remove());
+    feed.insertAdjacentHTML('beforeend', feed.querySelector('.card') ? '<p class="msg">На сейчас это всё. Загляни чуть позже.</p>' : '<p class="msg">Работы пока не загрузились. Обнови страницу чуть позже.</p>');
+    return;
+  }
+  more.hidden = false; io.unobserve(more); io.observe(more);
+}
+const io = new IntersectionObserver(e => { if (e[0].isIntersecting && started && !more.hidden) render(); }, { rootMargin: '900px' });
+more.onclick = render;
+document.getElementById('logo').onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); };
+
+/* ---------- раскрывающиеся тексты ---------- */
+const bios = new Map();
+function bio(name) {
+  if (!bios.has(name)) bios.set(name, (async () => {
+    for (const lang of ['ru', 'en']) {
+      try {
+        const j = await getJSON(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(name.replace(/ /g, '_'))}`, 9000);
+        if (j.type === 'standard' && j.extract && j.extract.length > 60) return { sub: j.description || '', text: j.extract, note: lang === 'ru' ? 'Википедия' : 'Википедия, на английском' };
+      } catch (e) {}
+    }
+    return null;
+  })());
+  return bios.get(name);
+}
+function panel(pn, k, d, it) {
+  pn.textContent = '';
+  const add = (cls, t, o) => { const x = document.createElement(cls === 'tx' ? 'p' : 'div'); x.className = cls; x.textContent = t; if (o) x.dataset.o = t; pn.append(x); };
+  if (d && (d.sub || d.text)) { if (d.sub) add('sub', d.sub, 1); if (d.text) add('tx', d.text, 1); if (d.note) add('nt', d.note); }
+  else add('tx', k === 'artist' ? 'Про автора ничего не нашлось.' : 'Описания у этой работы нет.');
+  const need = [...pn.querySelectorAll('[data-o]')].some(x => !cyr(x.dataset.o)) || (k === 'work' && it.title && !cyr(it.title));
+  const ac = document.createElement('div'); ac.className = 'act';
+  ac.innerHTML = `<button type="button" data-a="close" data-k="${k}">Свернуть</button>` + (need ? `<button type="button" data-a="tr" data-k="${k}">Перевести</button>` : '');
+  pn.append(ac);
+}
+async function toggle(c, it, k, force) {
+  const pn = c.querySelector(`.pn[data-p="${k}"]`), tg = c.querySelector(`.tg[data-a="${k}"]`); if (!pn) return;
+  const open = force === undefined ? pn.hidden : force;
+  pn.hidden = !open; tg.setAttribute('aria-expanded', open);
+  if (!open) { tg.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+  if (pn.dataset.ready) return; pn.dataset.ready = 1;
+  pn.innerHTML = '<p class="ld">Загружаю…</p>';
+  const d = k === 'artist' ? await bio(it.artist) : { sub: it.sub, text: it.text };
+  panel(pn, k, d, it);
+}
+async function toRu(t) {
+  const parts = t.match(/[^.!?。]+[.!?。]*\s*/g) || [t], ch = []; let cur = '';
+  for (const p of parts) { if (cur && (cur + p).length > 700) { ch.push(cur); cur = ''; } cur += p; } if (cur) ch.push(cur);
+  const out = []; for (const c of ch) { const j = await getJSON('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ru&dt=t&q=' + encodeURIComponent(c), 9000); out.push((j[0] || []).map(x => x[0]).join('')); }
+  return out.join(' ');
+}
+async function translate(c, it, k, btn) {
+  const pn = c.querySelector(`.pn[data-p="${k}"]`), els = [...pn.querySelectorAll('[data-o]')];
+  if (pn.dataset.ru === '1') { els.forEach(e => e.textContent = e.dataset.o); pn.querySelectorAll('.tt').forEach(x => x.remove()); pn.dataset.ru = '0'; btn.textContent = 'Перевести'; return; }
+  btn.disabled = true; btn.textContent = 'Перевожу…';
+  try {
+    for (const e of els) { if (!e.dataset.t) e.dataset.t = await toRu(e.dataset.o); e.textContent = e.dataset.t; }
+    if (k === 'work' && it.title && !cyr(it.title)) { if (!it.ru) it.ru = await toRu(it.title); const x = document.createElement('div'); x.className = 'sub tt'; x.textContent = it.ru; pn.prepend(x); }
+    pn.dataset.ru = '1'; btn.textContent = 'Оригинал';
+  } catch (e) { btn.textContent = 'Не получилось'; setTimeout(() => btn.textContent = 'Перевести', 2200); }
+  btn.disabled = false;
+}
+function hide(c, it) { // убрать работу навсегда (на этом устройстве)
+  hidden.add(it.key); store(HID, [...hidden].slice(-5000));
+  c.classList.add('gone'); setTimeout(() => c.remove(), 260);
+}
+feed.addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const c = b.closest('.card'), it = byCard.get(c), a = b.dataset.a, k = b.dataset.k || a;
+  if (a === 'hide') hide(c, it); else if (a === 'tr') translate(c, it, k, b); else toggle(c, it, k, a === 'close' ? false : undefined);
+});
+
+/* ---------- запуск ---------- */
+function saveCache() { store(KEY, { t: Date.now(), g: groups.slice(-30).map(g => g.slice(0, 60)) }); }
+function show() { started = true; rebuild(); more.hidden = false; render(); }
+async function start() {
+  model(); // нейросеть начинает грузиться сразу
+  const c = load(KEY, null);
+  if (c && Date.now() - c.t < 6 * 3600e3 && c.g && c.g.length > 4) groups = c.g; // кэш: уже показанные работы из него отбрасываются
+  const ps = launch();
+  if (!groups.length) await Promise.race([Promise.all(ps.filter((_, i) => SRC[i].c)), sleep(7000)]);
+  show(); await Promise.race([Promise.all(ps), sleep(30000)]); rebuild(); saveCache();
+}
+start();
+}
+</script>
+</body>
+</html>

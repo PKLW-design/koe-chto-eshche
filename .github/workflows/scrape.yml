@@ -1,0 +1,53 @@
+name: Сбор работ галерей
+
+on:
+  schedule:
+    - cron: '17 21 * * *'   # каждый день в 03:17 по Алматы
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Только эти галереи (регулярное выражение по названию, пусто — все)'
+        required: false
+        default: ''
+      per_run:
+        description: 'Сколько художников открыть в каждой галерее'
+        required: false
+        default: '8'
+  push:
+    branches: [main]
+    paths: ['scraper/scrape.mjs', 'scraper/galleries.json', '.github/workflows/scrape.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Картинка для превью ссылки (один раз, со старого сайта)
+        run: test -f site/og.png || curl -fsSL -o site/og.png https://somethingelse-project.netlify.app/og.png || true
+      - name: Установка
+        working-directory: scraper
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Сбор
+        working-directory: scraper
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+          PER_RUN: ${{ github.event.inputs.per_run || '8' }}
+        run: node scrape.mjs
+      - name: Сохранить
+        run: |
+          git config user.name "koe-chto-eshche-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/feed scraper/data.json scraper/report.md site/og.png
+          git diff --cached --quiet || git commit -m "Лента: новые работы галерей $(date -u +%F)"
+          git pull --rebase origin main && git push
