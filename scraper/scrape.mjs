@@ -45,7 +45,7 @@ const PHOTO = /photograph|c-print|chromogenic|gelatin silver|inkjet|pigment prin
 const ENT = { nbsp: ' ', amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', hellip: '…', times: '×', eacute: 'é', egrave: 'è', uuml: 'ü', ouml: 'ö', auml: 'ä', ccedil: 'ç', aacute: 'á', iacute: 'í', oacute: 'ó', uacute: 'ú', ntilde: 'ñ', atilde: 'ã', otilde: 'õ' };
 const decode = s => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : (ENT[e.toLowerCase()] ?? m));
 const MONTH = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\b|\b\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\b/i;
-const JUNK = /installation (view|shot)|exhibition view|vista da exposi|vue d.exposition|ausstellungsansicht|\bexhibition\b|curated by|group show|solo show|\bopening\b|download|\bpdf\b|ocula|\bb\.\s*\d{4}|\bborn\b|details:|in conversation|catalogue|\bpress\b|\bvideo:|watch now|read more/i;
+const JUNK = /installation (view|shot)|exhibition view|vista da exposi|vue d.exposition|ausstellungsansicht|\bexhibition\b|curated by|group show|solo show|\bopening\b|download|\bpdf\b|ocula|\bb\.\s*\d{4}|\bborn\b|details:|in conversation|catalogue|\bpress\b|\bvideo:|watch now|read more|participat|\bbooths?\b|frieze|art basel|biennal|triennal|\bnews\b|interview|announc|\bpresents\b|\baward|\bprize\b|on view|\bfeatured?\b|\breview\b|article|podcast|\btalk\b|in (his|her) studio/i;
 const titleCase = s => /[a-zа-я]/.test(s) ? s : s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 function parse(cap, artist) {
   cap = clean(decode(cap)); if (MONTH.test(cap) || JUNK.test(cap)) return null;
@@ -58,7 +58,7 @@ function parse(cap, artist) {
   title = title.replace(/^[\s,.:;–—|\-]+|[\s,.:;–—|(\-]+$/g, '').replace(/^(and|by)\s+/i, '');
   medium = medium.replace(/^[\s,.:;)–—-]+/, '').split(/\s*(?:\. |; )/)[0].replace(/\b(enquire|inquire|details|sold|available|ongoing|view work|more info)\b.*$/i, '').trim();
   if (/^(details|enquire|inquire)$/i.test(title)) return null;
-  if (!title || title.length > 140) return null;
+  if (!title || title.length > 140 || title.length > 30 && title === title.toUpperCase() && /[A-Z]/.test(title)) return null;
   return { title, date: y[0].replace(/\s+/g, ''), medium: medium.slice(0, 160) };
 }
 function bigger(u) {
@@ -145,7 +145,8 @@ async function gallery(browser, g, log) {
         if (!r || r.status() >= 400) continue;
         await sleep(2000); await scroll(page);
         const { h1, imgs } = await page.evaluate(grabImages);
-        const artist = titleCase(clean(l.name || h1)).replace(/\s*[|–—-]\s*.*$/, '').slice(0, 70);
+        const nm = /縮圖|thumbnail|^image$|^view$|^more$/i.test(l.name || '') ? '' : l.name;
+        const artist = titleCase(clean(nm || h1)).replace(/\s*[|–—-]\s*.*$/, '').slice(0, 70);
         let n = 0;
         for (const im of imgs) {
           if (n >= PER_ARTIST) break;
