@@ -475,9 +475,10 @@ async function start() {
 start();
 
 /* ---------- счётчик посещений: невидимый, без cookies ----------
-   Считает людей (устройства) в день, а не открытия страницы. Статистика — на странице stats.html */
+   Считает открытия сайта и людей (устройства) в день. Статистика — на странице stats.html */
 try {
   const day = new Date().toISOString().slice(0, 10), hit = k => fetch('https://abacus.jasoncameron.dev/hit/koe-chto-eshche-pklw/' + k, { keepalive: true }).catch(() => {});
+  hit('views-' + day); // каждое открытие сайта
   if (localStorage.getItem('kce-day') !== day) {
     localStorage.setItem('kce-day', day); hit('day-' + day);
     if (!localStorage.getItem('kce-dev')) { localStorage.setItem('kce-dev', '1'); hit('devices'); }

@@ -13,16 +13,21 @@ h1{font:800 22px/1 Manrope,system-ui,sans-serif;letter-spacing:-.04em;margin:0 0
 .mute{color:#8a8a8a;font-size:13px}
 .big{display:flex;gap:32px;margin:28px 0 32px}
 .big b{display:block;font:800 34px/1 Manrope,system-ui,sans-serif;letter-spacing:-.03em}
-.row{display:grid;grid-template-columns:92px 1fr 36px;gap:10px;align-items:center;padding:3px 0;font-size:13px}
-.bar{height:10px;background:#111;border-radius:2px;min-width:1px}
+.row{display:grid;grid-template-columns:92px 1fr 36px 36px;gap:10px;align-items:center;padding:3px 0;font-size:13px}
+.bars{position:relative;height:10px}
+.bar{position:absolute;left:0;top:0;height:10px;border-radius:2px;min-width:1px}
+.bar.v{background:#d6d6d6}.bar.p{background:#111}
+.head{font-weight:600;color:#8a8a8a}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin:0 4px 0 12px}
 .n{text-align:right;font-weight:600}
 </style>
 </head>
 <body>
 <div class="w">
   <h1>Посещения</h1>
-  <div class="mute">Люди (устройства) в день, оба адреса вместе. Считается с 15 декабря 2026.</div>
-  <div class="big"><div><b id="t7">…</b><span class="mute">за 7 дней</span></div><div><b id="t30">…</b><span class="mute">за 30 дней</span></div><div><b id="dev">…</b><span class="mute">устройств всего</span></div></div>
+  <div class="mute">Оба адреса вместе. Люди — устройства, каждое считается раз в день; открытия — каждый заход на сайт. Люди считаются с 15 декабря 2026, открытия — с 15 декабря, 17:35.</div>
+  <div class="big"><div><b id="t7">…</b><span class="mute">людей за 7 дней</span></div><div><b id="v7">…</b><span class="mute">открытий за 7 дней</span></div><div><b id="dev">…</b><span class="mute">устройств всего</span></div></div>
+  <div class="row head"><span></span><span><span class="key" style="background:#111;margin-left:0"></span>люди<span class="key" style="background:#d6d6d6"></span>открытия</span><span class="n">люди</span><span class="n">откр.</span></div>
   <div id="days"></div>
 </div>
 <script>
@@ -30,12 +35,13 @@ const NS = 'https://abacus.jasoncameron.dev/get/koe-chto-eshche-pklw/';
 const get = k => fetch(NS + k).then(r => r.ok ? r.json() : { value: 0 }).then(j => j.value || 0).catch(() => 0);
 (async () => {
   const days = [...Array(30).keys()].map(i => new Date(Date.now() - i * 864e5).toISOString().slice(0, 10));
-  const v = await Promise.all(days.map(d => get('day-' + d)));
+  const [v, w] = await Promise.all([Promise.all(days.map(d => get('day-' + d))), Promise.all(days.map(d => get('views-' + d)))]);
+  const sum = a => a.reduce((x, y) => x + y, 0);
   document.getElementById('dev').textContent = await get('devices');
-  document.getElementById('t7').textContent = v.slice(0, 7).reduce((a, b) => a + b, 0);
-  document.getElementById('t30').textContent = v.reduce((a, b) => a + b, 0);
-  const max = Math.max(1, ...v), fmt = d => new Date(d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', weekday: 'short' });
-  document.getElementById('days').innerHTML = days.map((d, i) => `<div class="row"><span class="mute">${fmt(d)}</span><div class="bar" style="width:${v[i] / max * 100}%"></div><span class="n">${v[i]}</span></div>`).join('');
+  document.getElementById('t7').textContent = sum(v.slice(0, 7));
+  document.getElementById('v7').textContent = sum(w.slice(0, 7));
+  const max = Math.max(1, ...v, ...w), fmt = d => new Date(d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', weekday: 'short' });
+  document.getElementById('days').innerHTML = days.map((d, i) => `<div class="row"><span class="mute">${fmt(d)}</span><div class="bars"><div class="bar v" style="width:${w[i] / max * 100}%"></div><div class="bar p" style="width:${v[i] / max * 100}%"></div></div><span class="n">${v[i]}</span><span class="n mute">${w[i]}</span></div>`).join('');
 })();
 </script>
 </body>
