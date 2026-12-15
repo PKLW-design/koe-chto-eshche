@@ -13,7 +13,7 @@ h1{font:800 22px/1 Manrope,system-ui,sans-serif;letter-spacing:-.04em;margin:0 0
 .mute{color:#8a8a8a;font-size:13px}
 .big{display:flex;gap:32px;margin:28px 0 32px}
 .big b{display:block;font:800 34px/1 Manrope,system-ui,sans-serif;letter-spacing:-.03em}
-.row{display:grid;grid-template-columns:92px 1fr 36px 36px;gap:10px;align-items:center;padding:3px 0;font-size:13px}
+.row{display:grid;grid-template-columns:92px 1fr 40px 40px;gap:10px;align-items:center;padding:3px 0;font-size:13px}
 .bars{position:relative;height:10px}
 .bar{position:absolute;left:0;top:0;height:10px;border-radius:2px;min-width:1px}
 .bar.v{background:#d6d6d6}.bar.p{background:#111}
@@ -25,9 +25,9 @@ h1{font:800 22px/1 Manrope,system-ui,sans-serif;letter-spacing:-.04em;margin:0 0
 <body>
 <div class="w">
   <h1>Посещения</h1>
-  <div class="mute">Оба адреса вместе. Люди — устройства, каждое считается раз в день; открытия — каждый заход на сайт. Люди считаются с 15 декабря 2026, открытия — с 15 декабря, 17:35.</div>
-  <div class="big"><div><b id="t7">…</b><span class="mute">людей за 7 дней</span></div><div><b id="v7">…</b><span class="mute">открытий за 7 дней</span></div><div><b id="dev">…</b><span class="mute">устройств всего</span></div></div>
-  <div class="row head"><span></span><span><span class="key" style="background:#111;margin-left:0"></span>люди<span class="key" style="background:#d6d6d6"></span>открытия</span><span class="n">люди</span><span class="n">откр.</span></div>
+  <div class="mute">Оба адреса вместе. Устройства — каждое считается раз в день; открытия — каждый заход на сайт. Устройства считаются с 15 декабря 2026, открытия — с 15 декабря, 17:35.</div>
+  <div class="big"><div><b id="t7">…</b><span class="mute">устройств за 7 дней</span></div><div><b id="v7">…</b><span class="mute">открытий за 7 дней</span></div><div><b id="dev">…</b><span class="mute">устройств всего</span></div></div>
+  <div class="row head"><span></span><span><span class="key" style="background:#111;margin-left:0"></span>устройства<span class="key" style="background:#d6d6d6"></span>открытия</span><span class="n">устр.</span><span class="n">откр.</span></div>
   <div id="days"></div>
 </div>
 <script>
