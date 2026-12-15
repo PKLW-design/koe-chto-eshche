@@ -151,21 +151,26 @@ function model() {
   })();
   return modelP;
 }
-const loadImg = (src, cors) => new Promise(res => {
+const loadImg = (src, cors, ms = 9000) => new Promise(res => {
   const im = new Image(); if (cors) im.crossOrigin = 'anonymous';
   const fin = ok => { clearTimeout(t); im.onload = im.onerror = null; res(ok ? im : null); };
-  const t = setTimeout(() => fin(false), 12000); im.onload = () => fin(true); im.onerror = () => fin(false); im.src = src;
+  const t = setTimeout(() => fin(false), ms); im.onload = () => fin(true); im.onerror = () => fin(false); im.src = src;
 });
-const proxy = u => 'https://wsrv.nl/?w=320&url=' + encodeURIComponent(u); // копия для проверки, если сам источник не даёт её прочитать
+// Картинку берём один раз и сразу лёгкую: сервис wsrv.nl уменьшает её под экран (до 1000 px) и пережимает в WebP.
+// Эту же копию проверяет нейросеть и её же показывает лента. Если wsrv не ответил — берём оригинал напрямую.
+const CORS_OK = /(^|\.)artic\.edu$/;                     // эти источники сами разрешают читать картинки
+const light = u => 'https://wsrv.nl/?url=' + encodeURIComponent(u) + '&w=1000&we&output=webp&q=78';
+const host = u => { try { return new URL(u).hostname; } catch (e) { return ''; } };
 async function check(it) {
   if (blocked(it)) return false;
-  let probe = await loadImg(it.img, true), pic = probe;      // для нейросети нужна картинка, которую браузер разрешает читать
-  if (!probe) { pic = await loadImg(it.img, false); if (!pic) return false; it.nc = 1; }
-  if (pic.naturalWidth < MINW) return false;                 // слишком мелкая — плохо видно
-  if (!probe) probe = await loadImg(proxy(it.img), true);
-  const m = probe ? await Promise.race([model(), sleep(25000).then(() => null)]) : null;
+  let pic = null, readable = true;
+  if (CORS_OK.test(host(it.img))) { pic = await loadImg(it.img, true); if (pic) it.src = it.img; }
+  if (!pic) { pic = await loadImg(light(it.img), true); if (pic) it.src = light(it.img); }
+  if (!pic) { pic = await loadImg(it.img, false); readable = false; if (pic) { it.src = it.img; it.nc = 1; } }
+  if (!pic || pic.naturalWidth < MINW && pic.naturalHeight < MINW) return false; // слишком мелкая — плохо видно
+  const m = readable ? await Promise.race([model(), sleep(25000).then(() => null)]) : null;
   if (!m) return !it.photo;                                   // проверить не удалось: фотографию не показываем, живопись и прочее — да
-  let p; try { p = await m.classify(probe); } catch (e) { return !it.photo; }
+  let p; try { p = await m.classify(pic); } catch (e) { return !it.photo; }
   const s = {}; p.forEach(x => s[x.className] = x.probability);
   const porn = (s.Porn || 0) + (s.Hentai || 0), sexy = s.Sexy || 0;
   if (porn > 0.2) return false;
@@ -362,7 +367,7 @@ function card(it) {
   im.onload = () => im.classList.add('ok');
   im.onerror = () => a.remove();
   if (!it.nc) im.crossOrigin = 'anonymous'; // так браузер берёт картинку из кэша, уже скачанную для проверки
-  im.src = it.img; byCard.set(a, it); return a;
+  im.src = it.src || it.img; byCard.set(a, it); return a;
 }
 function launch() {
   return SRC.map(s => s.f().then(r => { groups.push(r.filter(x => x.img).slice(0, s.n || 60).map(x => (x.c = year(x.date) ? +(year(x.date) >= 1960) : s.c, x))); if (started) rebuildSoon(); }).catch(() => {}));
@@ -373,21 +378,35 @@ function refill() { // работ осталось мало: снова спра
   refilling = Promise.race([Promise.all(launch()), sleep(9000)]).then(() => { refilling = null; rebuild(); saveCache(); });
   return refilling;
 }
+// Работы проверяются по четыре одновременно, и каждая появляется в ленте сразу, как только прошла проверку
 async function render() {
   if (busy) return; busy = true; more.disabled = true; more.textContent = 'Загружаю…';
-  let added = 0, empty = 0;
-  while (added < PAGE && empty < 3) {
-    if (items.length - shown < 30) { rebuild(); if (items.length - shown < 30) await refill(); }
-    const batch = items.slice(shown, shown + 6).filter(it => !it.artist || (perArtist[it.artist] || 0) < 2);
-    if (shown >= items.length) { empty++; if (rounds >= 40) break; continue; }
-    shown += Math.min(6, items.length - shown);
-    const ok = await Promise.all(batch.map(check));
-    batch.forEach((it, i) => {
-      remember(it.key); if (!ok[i]) return;
-      if (it.artist) perArtist[it.artist] = (perArtist[it.artist] || 0) + 1;
-      feed.querySelectorAll('.skel,.msg').forEach(x => x.remove()); feed.appendChild(card(it)); added++;
-    });
-  }
+  let added = 0, running = 0, empty = 0;
+  const take = () => {
+    while (shown < items.length) { const x = items[shown++]; if (!x.artist || (perArtist[x.artist] || 0) < 2) return x; }
+    return null;
+  };
+  await new Promise(done => {
+    const pump = () => {
+      if (items.length - shown < 30) { rebuild(); if (items.length - shown < 30 && !refilling && rounds < 40) refill().then(pump); }
+      while (running < 4 && added + running < PAGE) {
+        const it = take(); if (!it) break;
+        running++;
+        check(it).then(ok => {
+          remember(it.key); if (!ok) return;
+          if (it.artist) perArtist[it.artist] = (perArtist[it.artist] || 0) + 1;
+          feed.querySelectorAll('.skel,.msg').forEach(x => x.remove()); feed.appendChild(card(it)); added++;
+        }).catch(() => {}).finally(() => { running--; pump(); });
+      }
+      if (running) return;
+      if (added >= PAGE) return done();
+      if (shown >= items.length) {                      // работы кончились: ждём новые из источников
+        if (rounds >= 40 || ++empty > 3) return done();
+        (refilling || refill()).then(pump);
+      }
+    };
+    pump();
+  });
   busy = false; more.disabled = false; more.textContent = 'Показать ещё';
   if (!added && rounds >= 40 && shown >= items.length) {
     more.hidden = true; feed.querySelectorAll('.skel').forEach(x => x.remove());
@@ -396,7 +415,7 @@ async function render() {
   }
   more.hidden = false; io.unobserve(more); io.observe(more);
 }
-const io = new IntersectionObserver(e => { if (e[0].isIntersecting && started && !more.hidden) render(); }, { rootMargin: '900px' });
+const io = new IntersectionObserver(e => { if (e[0].isIntersecting && started && !more.hidden) render(); }, { rootMargin: '1800px' }); // следующие работы начинают готовиться заранее, пока вы смотрите текущие
 more.onclick = render;
 document.getElementById('logo').onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); };
 
