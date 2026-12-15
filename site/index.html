@@ -378,7 +378,7 @@ function refill() { // работ осталось мало: снова спра
   refilling = Promise.race([Promise.all(launch()), sleep(9000)]).then(() => { refilling = null; rebuild(); saveCache(); });
   return refilling;
 }
-// Работы проверяются по четыре одновременно, и каждая появляется в ленте сразу, как только прошла проверку
+// Работы проверяются по шесть одновременно, и каждая появляется в ленте сразу, как только прошла проверку
 async function render() {
   if (busy) return; busy = true; more.disabled = true; more.textContent = 'Загружаю…';
   let added = 0, running = 0, empty = 0;
@@ -389,7 +389,7 @@ async function render() {
   await new Promise(done => {
     const pump = () => {
       if (items.length - shown < 30) { rebuild(); if (items.length - shown < 30 && !refilling && rounds < 40) refill().then(pump); }
-      while (running < 4 && added + running < PAGE) {
+      while (running < 6 && added + running < PAGE) {
         const it = take(); if (!it) break;
         running++;
         check(it).then(ok => {
@@ -488,7 +488,9 @@ async function start() {
   const c = load(KEY, null);
   if (c && Date.now() - c.t < 6 * 3600e3 && c.g && c.g.length > 4) groups = c.g; // кэш: уже показанные работы из него отбрасываются
   const ps = launch();
-  if (!groups.length) await Promise.race([Promise.all(ps.filter((_, i) => SRC[i].c)), sleep(7000)]);
+  // показываем ленту, как только набралось 40 работ из самых быстрых источников, не дожидаясь медленных
+  const enough = new Promise(r => { const iv = setInterval(() => { if (groups.flat().length >= 40) { clearInterval(iv); r(); } }, 150); setTimeout(() => clearInterval(iv), 8000); });
+  if (!groups.length) await Promise.race([enough, Promise.all(ps.filter((_, i) => SRC[i].c)), sleep(7000)]);
   show(); await Promise.race([Promise.all(ps), sleep(30000)]); rebuild(); saveCache();
 }
 start();
