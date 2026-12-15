@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Кое-что ещё — посещения</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;color:#111;font:400 15px/1.5 Manrope,system-ui,sans-serif}
+.w{max-width:680px;margin:0 auto;padding:32px 16px 60px}
+h1{font:800 22px/1 Manrope,system-ui,sans-serif;letter-spacing:-.04em;margin:0 0 6px}
+.mute{color:#8a8a8a;font-size:13px}
+.big{display:flex;gap:32px;margin:28px 0 32px}
+.big b{display:block;font:800 34px/1 Manrope,system-ui,sans-serif;letter-spacing:-.03em}
+.row{display:grid;grid-template-columns:92px 1fr 36px;gap:10px;align-items:center;padding:3px 0;font-size:13px}
+.bar{height:10px;background:#111;border-radius:2px;min-width:1px}
+.n{text-align:right;font-weight:600}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Посещения</h1>
+  <div class="mute">Люди (устройства) в день, оба адреса вместе. Считается с 15 декабря 2026.</div>
+  <div class="big"><div><b id="t7">…</b><span class="mute">за 7 дней</span></div><div><b id="t30">…</b><span class="mute">за 30 дней</span></div><div><b id="dev">…</b><span class="mute">устройств всего</span></div></div>
+  <div id="days"></div>
+</div>
+<script>
+const NS = 'https://abacus.jasoncameron.dev/get/koe-chto-eshche-pklw/';
+const get = k => fetch(NS + k).then(r => r.ok ? r.json() : { value: 0 }).then(j => j.value || 0).catch(() => 0);
+(async () => {
+  const days = [...Array(30).keys()].map(i => new Date(Date.now() - i * 864e5).toISOString().slice(0, 10));
+  const v = await Promise.all(days.map(d => get('day-' + d)));
+  document.getElementById('dev').textContent = await get('devices');
+  document.getElementById('t7').textContent = v.slice(0, 7).reduce((a, b) => a + b, 0);
+  document.getElementById('t30').textContent = v.reduce((a, b) => a + b, 0);
+  const max = Math.max(1, ...v), fmt = d => new Date(d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', weekday: 'short' });
+  document.getElementById('days').innerHTML = days.map((d, i) => `<div class="row"><span class="mute">${fmt(d)}</span><div class="bar" style="width:${v[i] / max * 100}%"></div><span class="n">${v[i]}</span></div>`).join('');
+})();
+</script>
+</body>
+</html>

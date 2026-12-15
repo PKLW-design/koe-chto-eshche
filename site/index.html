@@ -473,6 +473,16 @@ async function start() {
   show(); await Promise.race([Promise.all(ps), sleep(30000)]); rebuild(); saveCache();
 }
 start();
+
+/* ---------- счётчик посещений: невидимый, без cookies ----------
+   Считает людей (устройства) в день, а не открытия страницы. Статистика — на странице stats.html */
+try {
+  const day = new Date().toISOString().slice(0, 10), hit = k => fetch('https://abacus.jasoncameron.dev/hit/koe-chto-eshche-pklw/' + k, { keepalive: true }).catch(() => {});
+  if (localStorage.getItem('kce-day') !== day) {
+    localStorage.setItem('kce-day', day); hit('day-' + day);
+    if (!localStorage.getItem('kce-dev')) { localStorage.setItem('kce-dev', '1'); hit('devices'); }
+  }
+} catch (e) {}
 }
 </script>
 </body>
