@@ -1,236 +1,235 @@
-# Отчёт сборщика — 2026-12-21T01:09
+# Отчёт сборщика — 2026-12-22T03:19
 
-Всего работ в ленте: 6915
+Всего работ в ленте: 6998
 
 | Галерея | Список | Художников | Открыто | Новых | Всего |
 |---|---|---|---|---|---|
-| Pace Gallery | /artists/ | 104 | 8 | 34 | 300 |
-| White Cube | /artists/ | 74 | 8 | 43 | 300 |
-| Thaddaeus Ropac | /artists/ | 80 | 8 | 48 | 300 |
-| Sprüth Magers | /artists/ | 80 | 8 | 48 | 300 |
-| Massimo De Carlo | /artists/ | 85 | 8 | 47 | 300 |
-| Victoria Miro | /artists/ | 47 | 8 | 0 | 96 |
-| Galerie Max Hetzler | /artists/ | 63 | 8 | 44 | 268 |
-| Lehmann Maupin | /artists/ | 45 | 8 | 16 | 300 |
+| Pace Gallery | /artists/ | 104 | 8 | 37 | 300 |
+| White Cube | /artists/ | 74 | 8 | 48 | 300 |
+| Thaddaeus Ropac | /artists/ | 80 | 8 | 47 | 300 |
+| Sprüth Magers | /artists/ | 80 | 8 | 42 | 300 |
+| Massimo De Carlo | /artists/ | 85 | 8 | 48 | 300 |
+| Victoria Miro | /artists/ | 47 | 8 | 6 | 102 |
+| Galerie Max Hetzler | /artists/ | 63 | 8 | 6 | 271 |
+| Lehmann Maupin | /artists/ | 45 | 8 | 18 | 300 |
 | Kamel Mennour | — | 0 | 0 | 0 | 0 |
-| Galleria Continua | — | 0 | 0 | 0 | 0 |
-| Galerie Lelong & Co. | /artists/ | 33 | 8 | 28 | 300 |
-| Petzel | /artists/ | 43 | 8 | 0 | 119 |
-| Thomas Dane Gallery | /artists/ | 39 | 8 | 48 | 300 |
-| Sadie Coles HQ | /artists/ | 65 | 8 | 4 | 25 |
+| Galleria Continua | /artists | 73 | 8 | 0 | 0 |
+| Galerie Lelong & Co. | /artists/ | 33 | 8 | 4 | 300 |
+| Petzel | /artists/ | 43 | 8 | 2 | 121 |
+| Thomas Dane Gallery | /artists/ | 39 | 8 | 39 | 300 |
+| Sadie Coles HQ | /artists/ | 65 | 8 | 0 | 25 |
 | Foksal Gallery Foundation | — | 0 | 0 | 0 | 0 |
-| Hunt Kastner | — | 0 | 0 | 0 | 286 |
-| Mendes Wood DM | /artists/ | 56 | 8 | 28 | 300 |
-| A Gentil Carioca | /artists/ | 25 | 8 | 26 | 300 |
+| Hunt Kastner | /artists/ | 21 | 8 | 39 | 300 |
+| Mendes Wood DM | /artists/ | 56 | 8 | 24 | 300 |
+| A Gentil Carioca | /artists/ | 25 | 8 | 32 | 300 |
 | Gomide&Co | — | 0 | 0 | 0 | 0 |
-| Fortes D'Aloia & Gabriel | /en/artists | 46 | 8 | 3 | 136 |
+| Fortes D'Aloia & Gabriel | /en/artists | 46 | 8 | 5 | 141 |
 | Galeria Luisa Strina | — | 0 | 0 | 0 | 0 |
 | kurimanzutto | /artists/ | 43 | 8 | 30 | 300 |
-| Proyectos Monclova | /artists/ | 27 | 8 | 34 | 300 |
-| Goodman Gallery | /artists/ | 41 | 8 | 38 | 300 |
+| Proyectos Monclova | /artists/ | 27 | 8 | 39 | 300 |
+| Goodman Gallery | /artists/ | 41 | 8 | 45 | 300 |
 | Stevenson | /artists/ | 35 | 8 | 0 | 25 |
 | Blank Projects | /artists/ | 33 | 8 | 0 | 0 |
-| Gallery 1957 | /artists/ | 69 | 8 | 14 | 71 |
+| Gallery 1957 | /artists/ | 69 | 8 | 17 | 79 |
 | Galerie Cécile Fakhoury | — | 0 | 0 | 0 | 0 |
 | Sfeir-Semler | — | 0 | 0 | 0 | 0 |
-| Green Art Gallery | /artists/ | 18 | 8 | 48 | 300 |
-| The Third Line | /artists/ | 30 | 8 | 7 | 125 |
+| Green Art Gallery | /artists/ | 18 | 8 | 27 | 300 |
+| The Third Line | /artists/ | 30 | 8 | 0 | 125 |
 | Dirimart | /artists/ | 51 | 8 | 0 | 51 |
-| Aspan Gallery | /artists/ | 23 | 8 | 28 | 299 |
-| Chemould Prescott Road | /artists/ | 33 | 8 | 32 | 300 |
+| Aspan Gallery | /artists/ | 23 | 8 | 33 | 300 |
+| Chemould Prescott Road | /artists/ | 33 | 8 | 26 | 300 |
 | Experimenter | /artists/ | 38 | 8 | 0 | 54 |
 | Nature Morte | — | 0 | 0 | 0 | 0 |
 | Kukje Gallery | — | 0 | 0 | 0 | 0 |
 | Gallery Hyundai | — | 0 | 0 | 0 | 0 |
-| PKM Gallery | /artists/ | 44 | 8 | 14 | 222 |
+| PKM Gallery | /artists/ | 44 | 8 | 10 | 232 |
 | Taka Ishii Gallery | — | 0 | 0 | 0 | 0 |
 | Take Ninagawa | /artists/ | 17 | 8 | 0 | 0 |
 | SCAI The Bathhouse | /en/artists | 30 | 8 | 0 | 25 |
 | Tina Keng Gallery | /artists/ | 31 | 8 | 0 | 12 |
 | Beijing Commune | /artists/ | 80 | 8 | 0 | 0 |
 | ShanghART | — | 0 | 0 | 0 | 0 |
-| Silverlens | /artists/ | 80 | 8 | 19 | 217 |
+| Silverlens | /artists/ | 80 | 8 | 34 | 251 |
 | Gajah Gallery | /artists/ | 10 | 8 | 0 | 58 |
-| Roslyn Oxley9 Gallery | /artists/ | 38 | 8 | 38 | 300 |
-| The Commercial | /artists/ | 20 | 8 | 6 | 26 |
+| Roslyn Oxley9 Gallery | /artists/ | 38 | 8 | 43 | 300 |
+| The Commercial | /artists/ | 20 | 8 | 0 | 26 |
 
 ## Примеры
 
 **Pace Gallery**
-- Barbara Hepworth — Child with Mother, 1972 (white marble, 35-3/8 x 27 x 25" (89.9 x )
-- Barbara Hepworth — Ancestor I, 1970 (bronze, 109" x 54" x 35-1/2" (277 x 137 )
-- Barbara Hepworth — Four-Square (Four Circles), 1966 (bronze, 23-5/8" × 14" × 11-1/8" (60 cm ×)
+- Louise Nevelson — Cascade VII, 1979 (wood painted black)
+- Louise Nevelson — Dawn's Staff, 1969-1975 (wood painted white, 104" × 17" × 5" (264)
+- Louise Nevelson — Untitled, 1976-78 (wood painted black, 86-1/4" x 43-1/2" x )
 
 **White Cube**
-- Harland Miller — Boss, 2024 ()
-- Harland Miller — Far Out, 2022 ()
-- Harland Miller — All Night Meteorite, 2023 ()
+- Beatriz Milhazes — Po de arroz, 2017-2018 ()
+- Beatriz Milhazes — Dália Purpura (Purple Dahlia), 2015 ()
+- Beatriz Milhazes — O Esplendor, 2021 ()
 
 **Thaddaeus Ropac**
-- Joseph Beuys Estate — Untitled, 1966–69 ()
-- Joseph Beuys Estate — Untitled, Undated (c, 1959–60 ()
-- Joseph Beuys Estate — Braunkreuz, 1964 ()
+- Andy Warhol — Portrait of Marlene, 1979 ()
+- Andy Warhol — Statue of Liberty, 1986 (Thaddaeus Ropac)
+- Andy Warhol — Joseph Beuys (Beige background), 1980 ()
 
 **Sprüth Magers**
-- Reinhard Mucha — Wartesaal, [, 1997 (], [1986] 1979-1982)
-- Reinhard Mucha — Frankfurter Block, [, 2016 (], [2014] 2012)
-- Reinhard Mucha — Frankfurter Block Reinhard Mucha Frankfurter Block „aus dem Hintergrund müßte Rahn schießen,“, 2014 ((detail) “Rahn should shoot from the bac)
+- Keith Arnatt Estate — Keith Arnatt Self-Burial, 1969 ()
+- Keith Arnatt Estate — Keith ArnattSelf-Burial, 1969 (Keith Arnatt Self-Burial, 1969)
+- Keith Arnatt Estate — Keith Arnatt Earth Plug, 1967 ()
 
 **Massimo De Carlo**
-- Yan Pei — WANTED IN LONDON Francis Bacon and Lucian Freud, 2025 (Yan Pei-Ming)
-- Yan Pei — WANTED FRANCIS BACON, 2025 (Yan Pei-Ming)
-- Yan Pei — Kung Hei Fat Choi, 2024 (Yan Pei-Ming)
+- Jean — The Mills of Perception, 2026 (Jean-Marie Appriou)
+- Jean — The Messenger's Hiss, 2025 (Jean-Marie Appriou)
+- Jean — Birth of Cristal, 2025 (Jean-Marie Appriou)
+
+**Victoria Miro**
+- Isaac Julien — appointed CBE in the Queen’s Birthday, 2017 (Honours List)
+- Isaac Julien — Now open: Whitney Biennial, 2024 (featuring Isaac Julien)
+- Isaac Julien — features in the, 2023 (ArtReview Power 100)
 
 **Galerie Max Hetzler**
-- Christopher Wool — Untitled, 2017 ()
-- Christopher Wool — Richard Prince My Act, 1988 ()
-- Christopher Wool — Untitled, 1988 ()
+- Katharina Grosse — Untitled, 2023 ()
+- Katharina Grosse — Untitled, 2021 ()
+- Katharina Grosse — Untitled, 2008 ()
 
 **Lehmann Maupin**
-- McArthur Binion — dna:sketch, 2025 ()
-- David Salle — Tree of Life, Bridge Game, 2023 ()
-- David Salle — Hammerhead II, 2006 ()
+- Heidi Bucher — haus mit libelle, 1981 ()
+- Liza Lou — Desire Lines, 2019-2021 ()
+- Liza Lou — Breathing Lesson, 2023 ()
 
 **Galerie Lelong & Co.**
-- Zilia Sánchez — Sucesión [Succession], 1966 ()
-- Zilia Sánchez — Gravitacion #16 [Gravitation #16], 1963 ()
-- Etel Adnan — Découverte de l'immédiat 21, 2021 ()
+- Ficre Ghebreyesus — Untitled, c, 2002-07 ()
+- Ficre Ghebreyesus — Yogi, c, 2002-07 ()
+- Ficre Ghebreyesus — Map / Quilt VI, 1999 ()
+
+**Petzel**
+- Stephen Prina — Spike Innocence and Dirty Hands Spring, 2009 ()
+- Joyce Pensato — Bomb Joyce Pensato July, 2009 ()
 
 **Thomas Dane Gallery**
-- Amie Siegel — Asterisms, 2021 ()
-- Amie Siegel — Repose, 2018 ()
-- Amie Siegel — Dynasty, 2017 ()
+- Paul Pfeiffer — Goethe's Message To The New Negroes, 2001 ()
+- Paul Pfeiffer — Race Riot, 2001 ()
+- Paul Pfeiffer — Dutch Interior, 2001 ()
 
-**Sadie Coles HQ**
-- Isabella Ducrot — La Grande Bella Terra October, 2023 (June 2024 Link Room Project, Cranford Co)
-- Isabella Ducrot — September — December, 2023 (Session Arts Club, Clerkenwell, London)
-- Isabella Ducrot — In Tibet, 2018 (Spazio Parlato, Palermo)
+**Hunt Kastner**
+- Ewa Partum — Hommage a Solidarnosc, 1981 ()
+- Ewa Partum — East West Shadow, 1984 ()
+- Ewa Partum — poem, ducks, 1984 ()
 
 **Mendes Wood DM**
-- Maaike Schoorel — Birthday flowers, 2023 ()
-- Maaike Schoorel — The one for Brazil, 2023 ()
-- Maaike Schoorel — Candlestick (Willet-Holthuysen), 2022 ()
+- Bendt Eyckermans — Painting after Painting - A contemporary survey from Belgium Bendt Eyckermans & Sanam Khatibi S.M.A.K Ghent, Belgium 04/04, 2025—02 (/11 2025)
+- Fernando Marques Penteado — Stubborn Drafts___Burning Fictions Fernando Marques Penteado Culturgest Lisbon, Portugal 10/05, 2025–28 (/09 2025)
+- Fernando Marques Penteado — Rosas Brasileiras Fernando Marques Penteado Farol Santander São Paulo, Brazil 10/11, 2023—18 (/02 2024)
 
 **A Gentil Carioca**
-- Rose Afefé — Vende-se esta Casa, 2023 ()
-- Rose Afefé — Bar de Tio Geu, 2023 ()
-- Rose Afefé — Casa de Pobre, 2023 ()
+- Agrade Camíz — Sem título [Untitled], 2023 ()
+- Agrade Camíz — Sem título [Untitled], 2021 ()
+- Agrade Camíz — Teu nome tá no Judas, 2020 ()
 
 **Fortes D'Aloia & Gabriel**
-- Tadáskía — 02-abducao-video-seis-canais, 2022 (frame-7@)
-- Tadáskía — Screen Shot, 2024-01 (24 at 14.34.10)
-- Lucia Laguna — Screen Shot, 2016-12 (21 at 18.29.41)
+- Beatriz Milhazes — Screenshot, 2022-09 (29 at 18.18.47)
+- Beatriz Milhazes — Screenshot, 2022-10 (06 at 14.45.07)
+- Beatriz Milhazes — Screen Shot, 2017-01 (10 at 12.18.20)
 
 **kurimanzutto**
-- jimmie durham — painted self-portrait, 2007 (acrylic and marker on color photograph 3)
-- jimmie durham — self-portrait pretending to be maria thereza alves as terminator 2, 1995-2006 (color photograph 31.7x 23.9 in)
-- jimmie durham — red granite and grey cristalina granite, 1971 (red and gray granite 4.72 x 22.68 in)
+- eduardo abaroa — sociopathic real estate, item 4, 2004 (dollhouse, clothing, world globe 31.5 x )
+- eduardo abaroa — the other world, and another, and another&hellip, 2008 (steel structure, galvanized steel chain )
+- eduardo abaroa — sanitary stonehenge (model and drawings), 2006 (wooden blocks and works on paper variabl)
 
 **Proyectos Monclova**
-- Josué Mejía — De la rueda al peso hay un engrane, 2022 (Fresco over cemento on steel structure a)
-- Josué Mejía — Serpiente en picada II, 2023 (Colored pencil and marker on paper in wo)
-- Josué Mejía — Exposición Comprensiva de Arte Mexicano I, 2020 (Fresco over cement 15.74 x 11.81 in)
+- Iván Krassoievitch — Escala (Oswald de Andrade), 2023 (Serigraphy, 24K gold leaf and Polyuretha)
+- Iván Krassoievitch — Escova (Decio Pignatari), 2023 (Serigraphy, 24K gold leaf and Polyuretha)
+- Iván Krassoievitch — IU IIIUUU IU... (Radio, 1924 (Kyn Taniya), 2023 Serigraphy, 24K gold l)
 
 **Goodman Gallery**
-- Shirin Neshat — Flavia, from The Fury series, 2023 ()
-- Shirin Neshat — Untitled, from Roja Series, 2016 ()
-- Shirin Neshat — Rapture Series, 1999 ()
+- Claire Gavronsky — To have an to hold, 2025 ()
+- Claire Gavronsky — From this day on, 2025 ()
+- Claire Gavronsky — Anthropocene from 1790, 2017 ()
 
 **Gallery 1957**
-- Juwon Aderemi — Art X Lagos, 2022 ()
-- Juwon Aderemi — Art x Lagos, 2021 ()
-- Aplerh — Art Brussels, 2023 ()
+- Tegene Kunbi — Zilin, 2022 (Oil on canvas with textile)
+- Tegene Kunbi — Art X Lagos, 2024 ()
+- Tegene Kunbi — Art Brussels, 2023 ()
 
 **Green Art Gallery**
-- Seher Shah — Argument from Silence (weight), 2019 (Polymer photogravures on Velin Arches pa)
-- Seher Shah — Argument from Silence (fragments and bodies) (detail), 2019 ()
-- Seher Shah — Argument from Silence (fragments and bodies), 2019 (Polymer photogravures on Velin Arches pa)
-
-**The Third Line**
-- Farhad Moshiri — Yipeeee, 2009 (private collection, London ()
-- Farah Al Qasimi — Gia Wearing Contact Lenses, 2023 (Archival Inkjet Print, 76 x 101 cm, Edit)
-- Farah Al Qasimi — Everywhere there is splendor, 2021 (Photograph: Dusty Kessler)
+- Chaouki Choukini — Edith, Petite Fleur, 2000-2005 (Wangué/Wenge, 130 x 40 x 20 cm)
+- Chaouki Choukini — Monocorde, 2009 (Cèdre/Cedar, 90 x 23 x 9.5 cm)
+- Chaouki Choukini — Colonne, 1983 (Wangué/Wenge, 82 x 33 x 13 cm)
 
 **Aspan Gallery**
-- Сергей Маслов — "Портрет девушки (Гузель)", середина, 1990 (х)
-- Сергей Маслов — "Влюбленная в степи", 1992 ()
-- Сергей Маслов — "Рыба-носорог", 1997 ()
+- Нурбол Нурахмет — "Телесность", 2019 ()
+- Нурбол Нурахмет — "Активная память", 2018 ()
+- Нурбол Нурахмет — "Предки", 2017 ()
 
 **Chemould Prescott Road**
-- Mithu Sen — Falling Upwards, 2015 ()
-- Mithu Sen — MOU (Museum of Unbelongings), 2011-2018 ()
-- Mithu Sen — Over Dreamt Over Dead, Black Candy, 2009 ()
+- Atul Dodiya — Meditation (with open eyes), 2011 ()
+- Atul Dodiya — Sheikh Shoe Mart, 2010 ()
+- Atul Dodiya — Shri Khakhar Prasanna, 2005 ()
 
 **PKM Gallery**
-- Thomas Demand — Heldenorgel (Edition of 6), 2009 (C-print/ diasec, 240 x 380 cm)
-- Young Do Jeong — Mud play in my place, 2020 (Acrylic, spray paint, charcoal, graphite)
-- Young Do Jeong — Sky is blue, and there's nothing I can do, 2017-18 (Acrylic, spray paint, color pencil, grap)
+- Kim Jiwon — 하염없는 물줄기 infinite stream of water, 2019 (Oil on linen, 100 x 100 cm)
+- Kim Jiwon — 모든 형태 있는 것은 사라진다 everything with a form vanishes, 2021 (Oil on linen, 73 x 61 cm., Courtesy of t)
+- Kim Jiwon — 레몬 lemon, 2021 (Oil on linen, 97 x 130 cm)
 
 **Silverlens**
-- Gary — False Flags Series (Belt), 2026 ()
-- Gary — False Flags I, 2026 ()
-- Gary — False Flags Series (Pendulum), 2026 ()
+- Stephanie Syjuco — Block Out the Sun, 2019 ()
+- Stephanie Syjuco — Chromakey Aftermath 1 (Flags, Sticks, and Barriers), 2017 ()
+- Stephanie Syjuco — Afterimages (Interference of Vision), 2021 ()
 
 **Roslyn Oxley9 Gallery**
-- Bronwyn Oliver — The Sculpture of Bronwyn Oliver TarraWarra Museum of Art, Healesville, VIC, 2016-17 ()
-- Bronwyn Oliver — Bronwyn Oliver, 1959-2006 (Roslyn Oxley9 Gallery, 2006)
-- Bronwyn Oliver — Vine Hilton Hotel, Sydney, 2005 ()
-
-**The Commercial**
-- Michael Riley — Talbragar Landscape 23, 1999 ()
-- Michael Riley — Talbragar Landscape 22, 1999 ()
-- Michael Riley — Talbragar Landscape 21, 1999 ()
+- David Noonan — MASKEN Roslyn Oxley9 Gallery, 2023 ()
+- David Noonan — Only when it’s cloudless Tarrawarra Museum of Art, 2022 ()
+- David Noonan — David Noonan: Stagecraft Art Gallery of Ballarat, 2020-21 ()
 
 ## Журнал
 
 ```
-✓ Pace Gallery: 104 художников, открыто 8, новых работ 34
-✓ White Cube: 74 художников, открыто 8, новых работ 43
-✓ Thaddaeus Ropac: 80 художников, открыто 8, новых работ 48
-✓ Massimo De Carlo: 85 художников, открыто 8, новых работ 47
-✓ Sprüth Magers: 80 художников, открыто 8, новых работ 48
-· Victoria Miro: 47 художников, открыто 8, новых работ 0
-✓ Galerie Max Hetzler: 63 художников, открыто 8, новых работ 44
-✓ Lehmann Maupin: 45 художников, открыто 8, новых работ 16
+✓ Pace Gallery: 104 художников, открыто 8, новых работ 37
+✓ White Cube: 74 художников, открыто 8, новых работ 48
+✓ Thaddaeus Ropac: 80 художников, открыто 8, новых работ 47
+✓ Massimo De Carlo: 85 художников, открыто 8, новых работ 48
+✓ Sprüth Magers: 80 художников, открыто 8, новых работ 42
+✓ Victoria Miro: 47 художников, открыто 8, новых работ 6
 ✗ Kamel Mennour: список художников не найден
-✓ Galerie Lelong & Co.: 33 художников, открыто 8, новых работ 28
-· Petzel: 43 художников, открыто 8, новых работ 0
-✗ Galleria Continua: список художников не найден
+✓ Galerie Max Hetzler: 63 художников, открыто 8, новых работ 6
+✓ Lehmann Maupin: 45 художников, открыто 8, новых работ 18
+· Galleria Continua: 73 художников, открыто 8, новых работ 0
+✓ Galerie Lelong & Co.: 33 художников, открыто 8, новых работ 4
+✓ Petzel: 43 художников, открыто 8, новых работ 2
 ✗ Foksal Gallery Foundation: список художников не найден
-✓ Sadie Coles HQ: 65 художников, открыто 8, новых работ 4
-✓ Thomas Dane Gallery: 39 художников, открыто 8, новых работ 48
-✓ Mendes Wood DM: 56 художников, открыто 8, новых работ 28
-✓ A Gentil Carioca: 25 художников, открыто 8, новых работ 26
-✗ Hunt Kastner: список художников не найден
-✗ Gomide&Co: список художников не найден
+· Sadie Coles HQ: 65 художников, открыто 8, новых работ 0
+✓ Thomas Dane Gallery: 39 художников, открыто 8, новых работ 39
+✓ Hunt Kastner: 21 художников, открыто 8, новых работ 39
+✓ Mendes Wood DM: 56 художников, открыто 8, новых работ 24
+✓ A Gentil Carioca: 25 художников, открыто 8, новых работ 32
 ✗ Galeria Luisa Strina: список художников не найден
-✓ Fortes D'Aloia & Gabriel: 46 художников, открыто 8, новых работ 3
-✓ Proyectos Monclova: 27 художников, открыто 8, новых работ 34
-✓ Goodman Gallery: 41 художников, открыто 8, новых работ 38
+✓ Fortes D'Aloia & Gabriel: 46 художников, открыто 8, новых работ 5
+✗ Gomide&Co: список художников не найден
+✓ Proyectos Monclova: 27 художников, открыто 8, новых работ 39
+✓ Goodman Gallery: 41 художников, открыто 8, новых работ 45
 ✓ kurimanzutto: 43 художников, открыто 8, новых работ 30
 · Stevenson: 35 художников, открыто 8, новых работ 0
-✓ Gallery 1957: 69 художников, открыто 8, новых работ 14
+✓ Gallery 1957: 69 художников, открыто 8, новых работ 17
 · Blank Projects: 33 художников, открыто 8, новых работ 0
 ✗ Galerie Cécile Fakhoury: список художников не найден
 ✗ Sfeir-Semler: список художников не найден
-✓ Green Art Gallery: 18 художников, открыто 8, новых работ 48
+✓ Green Art Gallery: 18 художников, открыто 8, новых работ 27
 · Dirimart: 51 художников, открыто 8, новых работ 0
-✓ The Third Line: 30 художников, открыто 8, новых работ 7
-✓ Aspan Gallery: 23 художников, открыто 8, новых работ 28
+· The Third Line: 30 художников, открыто 8, новых работ 0
+✓ Aspan Gallery: 23 художников, открыто 8, новых работ 33
 ✗ Nature Morte: список художников не найден
 · Experimenter: 38 художников, открыто 8, новых работ 0
-✓ Chemould Prescott Road: 33 художников, открыто 8, новых работ 32
+✓ Chemould Prescott Road: 33 художников, открыто 8, новых работ 26
 ✗ Gallery Hyundai: список художников не найден
 ✗ Kukje Gallery: список художников не найден
-✓ PKM Gallery: 44 художников, открыто 8, новых работ 14
+✓ PKM Gallery: 44 художников, открыто 8, новых работ 10
 ✗ Taka Ishii Gallery: список художников не найден
 · Take Ninagawa: 17 художников, открыто 8, новых работ 0
 · SCAI The Bathhouse: 30 художников, открыто 8, новых работ 0
 ✗ ShanghART: список художников не найден
 · Beijing Commune: 80 художников, открыто 8, новых работ 0
 · Tina Keng Gallery: 31 художников, открыто 8, новых работ 0
-✓ Roslyn Oxley9 Gallery: 38 художников, открыто 8, новых работ 38
 · Gajah Gallery: 10 художников, открыто 8, новых работ 0
-✓ Silverlens: 80 художников, открыто 8, новых работ 19
-✓ The Commercial: 20 художников, открыто 8, новых работ 6
+✓ Roslyn Oxley9 Gallery: 38 художников, открыто 8, новых работ 43
+✓ Silverlens: 80 художников, открыто 8, новых работ 34
+· The Commercial: 20 художников, открыто 8, новых работ 0
 ```
