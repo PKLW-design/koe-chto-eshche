@@ -3,4 +3,4 @@
   command = ""
   # Публикация на Netlify тратит кредиты, поэтому сайт пересобирается только когда меняется сама страница.
   # Ежедневные коммиты сборщика (site/feed, scraper) публикацию не запускают: лента читает их прямо с GitHub.
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site/index.html site/nsfw netlify.toml"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site/index.html site/og.png site/nsfw netlify.toml"
